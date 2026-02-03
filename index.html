@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Protocol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+
+<body>
+  <div id="app">
+    <div id="bg-grid"></div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <div id="ui-overlay">
+      <!-- Input / Start Screen -->
+      <div id="start-screen" class="full-screen-overlay hidden">
+        <div class="panel login-panel">
+          <button id="close-input-btn" class="close-btn">×</button>
+          <div class="logo-large">
+            <span class="icon">☍</span> NEXUS PROTOCOL
+          </div>
+          <p class="subtitle">INITIATE NEURAL HANDSHAKE</p>
+
+          <div class="input-group">
+            <label>SUBJECT ALPHA</label>
+            <input type="text" id="p1-input" placeholder="Enter Name..." autocomplete="off">
+          </div>
+
+          <div class="input-group">
+            <label>SUBJECT BETA</label>
+            <input type="text" id="p2-input" placeholder="Enter Name..." autocomplete="off">
+          </div>
+
+          <button id="init-btn" class="btn primary large-btn">INITIALIZE SEQUENCE</button>
+        </div>
+      </div>
+
+      <!-- Quiz Modal -->
+      <div id="quiz-modal" class="modal-overlay hidden">
+        <div class="panel quiz-panel">
+          <div class="modal-header">
+            <h3>SECURITY CHALLENGE</h3>
+            <div class="loading-bar"></div>
+          </div>
+          <p id="question-text" class="question-text">Loading query...</p>
+          <input type="text" id="answer-input" placeholder="Enter Verification Data..." autocomplete="off">
+          <button id="submit-answer-btn" class="btn primary">VERIFY & CONNECT</button>
+        </div>
+      </div>
+
+      <header class="top-bar hidden" id="game-header">
+        <div class="logo">
+          <span class="icon">☍</span> NEXUS
+        </div>
+        <div class="level-indicator">
+          <span class="label">STATUS:</span>
+          <span id="level-name">MONITORING</span>
+        </div>
+        <div class="status-indicator" id="status-indicator">
+          <div class="status-dot"></div>
+          <span id="status-text">ONLINE</span>
+        </div>
+      </header>
+
+      <aside class="intel-panel hidden" id="intel-panel">
+        <div class="panel-header">
+          <h3>CONNECTION LOG</h3>
+          <div class="deco-line"></div>
+        </div>
+        <div id="clues-container" class="clues-list">
+          <!-- Logs injected here -->
+        </div>
+      </aside>
+
+      <footer class="controls-bar hidden" id="game-footer">
+        <div id="message-area" class="message-area">Neural Map Active</div>
+        <div class="buttons">
+          <button id="open-input-btn" class="btn primary">✚ ESTABLISH NEW LINK</button>
+          <button id="reset-btn" class="btn secondary">RESET SYSTEM</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+NEXUS PROTOCOL - OPERATOR MANUAL
+
+REQUREMENTS:
+- Node.js must be installed on the host computer (http://nodejs.org).
+
+HOW TO START (HOST):
+1. Double-click "PLAY.command".
+2. A terminal window will open (Do not close it! This is the server).
+3. The game will open in your browser automatically.
+
+HOW TO JOIN (FRIENDS/PHONES):
+1. Ensure all devices are on the SAME Wi-Fi network.
+2. The Host must find their "Local IP Address".
+   (The terminal window running the server shows this, usually under "Network:")
+   Example: http://192.168.1.5:3000
+
+3. Friends type that exact URL/IP into their browser.
+4. Everyone is now connected to the same Neural Map.
+
+TROUBLESHOOTING:
+- If the game opens but says "Cannot connect", ensure the terminal window is running.
+- If friends can't connect, check your Firewall settings or ensure you are on the same Wi-Fi.
