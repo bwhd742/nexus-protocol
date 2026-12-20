@@ -207,6 +207,7 @@ input[type="text"]:focus {
 
 /* Quiz Panel Specifics */
 .quiz-panel {
+  position: relative;
   width: 500px;
   border-color: var(--accent-amber);
   box-shadow: 0 0 40px rgba(245, 158, 11, 0.15);
@@ -326,12 +327,24 @@ input[type="text"]:focus {
   box-shadow: 0 0 10px var(--accent-amber);
 }
 
+.status-indicator.error .status-dot {
+  background-color: var(--accent-error);
+  box-shadow: 0 0 10px var(--accent-error);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
 .intel-panel {
   position: absolute;
   top: 90px;
   right: 20px;
   width: 320px;
   max-height: calc(100% - 200px);
+  display: flex;
+  flex-direction: column;
   border-radius: 8px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
 }
@@ -355,6 +368,7 @@ input[type="text"]:focus {
   gap: 0.8rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
+  overflow-y: auto;
 }
 
 .controls-bar {

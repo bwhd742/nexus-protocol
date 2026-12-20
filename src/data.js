@@ -17,19 +17,33 @@ const STORAGE_KEY = 'nexus_protocol_data';
 export const Storage = {
   load() {
     try {
-      const data = localStorage.getItem(STORAGE_KEY);
-      return data ? JSON.parse(data) : { nodes: [], connections: [] };
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return { nodes: [], links: [] };
+      const data = JSON.parse(raw);
+      return {
+        nodes: Array.isArray(data.nodes) ? data.nodes : [],
+        links: Array.isArray(data.links)
+          ? data.links
+          : Array.isArray(data.connections)
+            ? data.connections
+            : []
+      };
     } catch (e) {
       console.error("Corruption in memory banks:", e);
-      return { nodes: [], connections: [] };
+      return { nodes: [], links: [] };
     }
   },
 
-  save(nodes, connections) {
-    // Only save essential data: label/id for nodes, id pairs for connections
+  save(nodes, links) {
+    // Only save essential data: id for nodes, id pairs for links
     // Positions are recalculated dynamically to ensure graph layout stays fresh
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ nodes, connections }));
+      const cleanNodes = nodes.map(n => ({ id: n.id }));
+      const cleanLinks = links.map(l => ({
+        source: typeof l.source === 'object' ? l.source.id : l.source,
+        target: typeof l.target === 'object' ? l.target.id : l.target
+      }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ nodes: cleanNodes, links: cleanLinks }));
     } catch (e) {
       console.error("Failed to persist data:", e);
     }

@@ -58,7 +58,14 @@ io.on('connection', (socket) => {
     // 2. Handle new connection request
     socket.on('add-link', (payload) => {
         // payload: { p1Name: string, p2Name: string }
-        const { p1Name, p2Name } = payload;
+        if (!payload || typeof payload.p1Name !== 'string' || typeof payload.p2Name !== 'string') {
+            return;
+        }
+        const p1Name = payload.p1Name.trim();
+        const p2Name = payload.p2Name.trim();
+        if (!p1Name || !p2Name || p1Name.toLowerCase() === p2Name.toLowerCase()) {
+            return;
+        }
 
         // Server-side logic to resolve nodes (Source of Truth)
         const p1Id = resolveNode(p1Name);
@@ -110,6 +117,19 @@ function resolveNode(name) {
     return id;
 }
 
+// Catch-all for SPA
+app.use((req, res) => {
+    const gameIndex = path.join(__dirname, 'game', 'index.html');
+    const distIndex = path.join(__dirname, 'dist', 'index.html');
+    if (fs.existsSync(gameIndex)) {
+        res.sendFile(gameIndex);
+    } else if (fs.existsSync(distIndex)) {
+        res.sendFile(distIndex);
+    } else {
+        res.status(404).send('Frontend build not found. Run "npm run build" first.');
+    }
+});
+
 const PORT = process.env.PORT || 3000;
 httpServer.listen(PORT, '0.0.0.0', () => {
     console.log(`
@@ -119,12 +139,4 @@ httpServer.listen(PORT, '0.0.0.0', () => {
   │  • Network: http://<YOUR_IP_ADDRESS>:${PORT}       │
   └──────────────────────────────────────────────────┘
   `);
-});
-// Catch-all for SPA
-app.use((req, res) => {
-    if (fs.existsSync(path.join(__dirname, 'game', 'index.html'))) {
-        res.sendFile(path.join(__dirname, 'game', 'index.html'));
-    } else {
-        res.sendFile(path.join(__dirname, 'dist', 'index.html'));
-    }
 });
